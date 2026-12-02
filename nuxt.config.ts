@@ -15,16 +15,15 @@ export default defineNuxtConfig({
       ],
       script: [
         {
-          innerHTML: `                                
-            <!-- Google tag (gtag.js) -->
-            <script async src="https://www.googletagmanager.com/gtag/js?id=G-LY6DRFQSQX"></script>
-            <script>
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-
-              gtag('config', 'G-LY6DRFQSQX');
-            </script>
+          src: 'https://www.googletagmanager.com/gtag/js?id=G-LY6DRFQSQX',
+          async: true,
+        },
+        {
+          innerHTML: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-LY6DRFQSQX');
           `,
         },
       ],
