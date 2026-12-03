@@ -1,11 +1,11 @@
 # Portfolio v2 — Planning
 
-> Status: **planning only** · Branch: `v2` · Started: 2026-12-02
+> Status: **Phase 1 foundation installed** · Branch: `v2` · Started: 2026-12-02
 > Current production: <https://williammeier.github.io/portfolio> (Nuxt 3 + `gh-pages`)
 
 This folder is the decision and execution plan for the next version of the portfolio.
-No application code has been changed yet. The `v2` branch exists so the plan and the
-future rewrite can live together without touching `main`.
+The foundation is installed on `v2`: Nuxt 4.7, Tailwind CSS 4, Reka UI, i18n, SEO modules,
+TypeScript, linting, tests and CI. `main` still serves the v1 site.
 
 ## TL;DR
 
@@ -99,8 +99,11 @@ Recommended defaults for the remaining choices:
    studies become long-form Markdown.
 7. **Analytics:** cookieless (Cloudflare Web Analytics, Plausible or Umami). Keep GA4 only
    if there is a concrete reason, and then use Consent Mode v2.
-8. **Package manager:** pnpm preferred for speed; npm is fine. Do not keep both lockfiles.
+8. **Package manager:** pnpm preferred for speed; npm is used because pnpm/corepack were not
+   available on the machine. Do not keep both lockfiles.
 
 ## Next action
 
-Confirm the decisions above, then start Phase 0 in [05-roadmap.md](./05-roadmap.md).
+Phase 1 is complete. Start Phase 2 (design system and shell) in
+[05-roadmap.md](./05-roadmap.md). Confirm the remaining product decisions first — especially
+the custom domain, design direction and project scope.

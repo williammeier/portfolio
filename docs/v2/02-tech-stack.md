@@ -106,7 +106,7 @@ and update deliberately.
 | Runtime | Node.js 26 LTS | 26.x | Active LTS until April 2029. |
 | Framework | Nuxt | 4.7.x | SSG, routing, auto-imports, Nitro build. |
 | UI | Vue | 3.5.x | Component model. |
-| Language | TypeScript | 7.x (fallback 5.9 if a tool lags) | Type safety across data and components. |
+| Language | TypeScript | 5.9.x (7.x not yet compatible with vue-tsc/ESLint) | Type safety across data and components. |
 | Bundler | Vite | 8.x (bundled by Nuxt 4.5+) | Dev server and build. |
 | Styling | Tailwind CSS | 4.3.x via `@tailwindcss/vite` | Utility-first CSS with CSS-first config; no SCSS, Bootstrap or Vuetify. |
 | Design tokens | CSS custom properties | — | Semantic colors, spacing, type scale; dark/light themes. |
@@ -230,7 +230,42 @@ Notes:
   library; remove unused dependencies; update monthly with Dependabot/Renovate.
 - **Accessibility is part of the definition of done**, not a final pass.
 
-## 7. Risks and mitigations
+## 7. Installed scaffold (2026-12-03)
+
+The foundation on `v2` is installed and verified with `npm run generate`:
+
+| Package | Installed |
+| --- | --- |
+| Node.js / npm | 26.4.0 / 11.17.0 (pnpm and corepack were unavailable, so npm is used) |
+| Nuxt | 4.7.1 (Nitro 2.14.0, Vite 8.4.1) |
+| Vue / Vue Router | 3.5.47 / 5.6.1 |
+| TypeScript / vue-tsc | 5.9.3 / 3.3.14 |
+| Tailwind CSS / `@tailwindcss/vite` | 4.3.5 / 4.3.5 |
+| Reka UI | 2.12.0 |
+| `@nuxtjs/i18n` | 10.8.0 |
+| `@nuxtjs/seo` | 6.1.0 |
+| `@nuxt/image` / `@nuxt/fonts` / `@nuxt/icon` | 2.2.1 / 1.2.2 / 2.6.4 |
+| `motion-v` | 2.13.0 |
+| ESLint / Prettier | 10.16.0 / 3.10.2 |
+| Vitest / `@nuxt/test-utils` | 5.1.2 / 4.4.0 |
+| Playwright | 1.65.2 (browsers not installed yet) |
+
+TypeScript 7.0.2 was tried first, but `vue-tsc` 3.3.14 and the ESLint TypeScript parser fail
+on it, so the project pins 5.9.3. Revisit when those tools support TS 7.
+
+Configuration notes:
+
+- `@nuxtjs/seo` brings `nuxt-ai-ready` and `nuxt-skew-protection`; both are disabled because
+  a portfolio does not need AI negotiation or a service worker.
+- OG image generation is disabled until it is implemented and `NUXT_APP_SECRET` is set.
+- `robots.robotsTxt` is disabled while the site is served from `/portfolio/`; enable it with
+  a custom domain.
+- `sitemap.exclude` and `nitro.prerender.ignore` prevent the deployment base URL from being
+  listed as a duplicate page.
+- `npm audit` reports transitive build-tool advisories (not runtime code); track them with
+  Dependabot and revisit when Nuxt/Nitro update their pins.
+
+## 8. Risks and mitigations
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |

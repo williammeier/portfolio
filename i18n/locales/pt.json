@@ -1,0 +1,17 @@
+{
+  "site": {
+    "name": "William Meier",
+    "role": "Desenvolvedor Full Stack"
+  },
+  "nav": {
+    "work": "Trabalho",
+    "about": "Sobre",
+    "contact": "Contato"
+  },
+  "home": {
+    "eyebrow": "Portfólio v2",
+    "title": "Criando produtos web com propósito.",
+    "description": "Nuxt 4.7, Tailwind CSS 4 e Reka UI instalados e prontos.",
+    "cta": "Ver trabalhos selecionados"
+  }
+}

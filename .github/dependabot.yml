@@ -1,0 +1,31 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      nuxt:
+        patterns:
+          - nuxt
+          - '@nuxt/*'
+          - '@nuxtjs/*'
+      testing:
+        patterns:
+          - vitest
+          - '@nuxt/test-utils'
+          - '@playwright/test'
+          - '@vue/test-utils'
+          - happy-dom
+      lint:
+        patterns:
+          - eslint
+          - '@nuxt/eslint'
+          - prettier
+          - prettier-plugin-tailwindcss
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-paper: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efebe3;
+  --color-ink: #161616;
+  --color-muted: #5f5b55;
+  --color-line: #ddd7cc;
+  --color-accent: #0f9fa8;
+  --color-accent-strong: #0a737a;
+  --color-accent-contrast: #ffffff;
+
+  --radius-card: 0.5rem;
+}
+
+.dark {
+  --color-paper: #121010;
+  --color-surface: #1a1818;
+  --color-surface-muted: #242121;
+  --color-ink: #f4f1ea;
+  --color-muted: #aaa39a;
+  --color-line: #302b28;
+  --color-accent: #2dd4dd;
+  --color-accent-strong: #5ee7ee;
+  --color-accent-contrast: #082f33;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-contrast;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent-strong;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
