@@ -10,11 +10,22 @@ branch starts from an orphan root commit with only the planning docs and the new
 - **Reka UI** for accessible, headless primitives
 - `@nuxtjs/i18n` — English at `/`, Portuguese at `/pt`
 - `@nuxtjs/seo` — sitemap, robots, schema.org, link checking
-- `@nuxt/image`, `@nuxt/fonts`, `@nuxt/icon`
-- Vitest, Playwright, ESLint and Prettier
+- `@nuxt/fonts`, `@nuxt/icon`
+- Pre-optimized WebP project images served with native `<img>`
+- Vitest, Playwright, Axe, ESLint and Prettier
 - GitHub Pages deployment via GitHub Actions
 
 No SCSS, Bootstrap or Vuetify.
+
+## Design & content
+
+The design direction is a dark, editorial portfolio: deep navy surfaces, a high-contrast
+serif display, thin rules, generous space and a single mint signal color. The current pass is
+dark-only; a light theme can be added once the direction is locked.
+
+Content is **static and typed** in [`app/data/portfolio.ts`](app/data/portfolio.ts) — English
+and Portuguese in one file, with no JSON data files. Edit that file to change the copy,
+experience, projects or stack.
 
 ## Requirements
 
@@ -53,11 +64,14 @@ For Playwright: `npx playwright install chromium` before `npm run test:e2e`.
 ```text
 app/
   assets/css/main.css     # Tailwind 4 entry + design tokens
+  components/site/        # Header, footer, menu, headings, reveal, project showcase
   components/ui/          # Reusable primitives
+  composables/            # Active-section scroll spy
+  data/portfolio.ts       # Static EN/PT content
   layouts/default.vue     # Site shell
-  pages/index.vue         # Placeholder home page
-i18n/locales/             # en.json, pt.json
-public/                   # favicon and static assets
+  pages/index.vue         # Portfolio home
+public/images/projects/   # Project screenshots
+public/                   # Favicon and static assets
 tests/                    # Vitest + Playwright
 docs/v2/                  # Planning and decisions
 nuxt.config.ts

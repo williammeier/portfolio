@@ -19,7 +19,7 @@ The order matters more than the dates: each phase should leave the branch in a u
 
 - [ ] Confirm the decisions in [06-decisions.md](./06-decisions.md): framework, hosting,
       domain, scope, design direction, content model, analytics, package manager.
-- [ ] Choose the design direction and collect 5–8 references.
+- [ ] Choose the design direction and collect 5–8 private visual notes outside this repo.
 - [ ] Answer the product questions in [01-product-and-scope.md](./01-product-and-scope.md).
 - [ ] Select the 3–6 projects for launch.
 - [ ] Write the English copy: hero, about, project summaries, case-study outlines.

@@ -1,11 +1,12 @@
 # Portfolio v2 — Planning
 
-> Status: **Phase 1 foundation installed** · Branch: `v2` · Started: 2026-12-02
+> Status: **Phase 2–4 first pass implemented** · Branch: `v2` · Started: 2026-12-02
 > Current production: <https://williammeier.github.io/portfolio> (Nuxt 3 + `gh-pages`)
 
 This folder is the decision and execution plan for the next version of the portfolio.
-The foundation is installed on `v2`: Nuxt 4.7, Tailwind CSS 4, Reka UI, i18n, SEO modules,
-TypeScript, linting, tests and CI. `main` still serves the v1 site.
+The foundation and a complete one-page portfolio are implemented on `v2`: Nuxt 4.7,
+Tailwind CSS 4, a dark editorial design, static EN/PT content, the mobile menu, SEO metadata
+and accessibility tests. `main` still serves the v1 site.
 
 ## TL;DR
 
@@ -104,6 +105,9 @@ Recommended defaults for the remaining choices:
 
 ## Next action
 
-Phase 1 is complete. Start Phase 2 (design system and shell) in
-[05-roadmap.md](./05-roadmap.md). Confirm the remaining product decisions first — especially
-the custom domain, design direction and project scope.
+Review the first pass of the new home page. Then:
+
+1. Refine the design and copy based on your feedback.
+2. Add project detail pages / case studies (Phase 4 in [05-roadmap.md](./05-roadmap.md)).
+3. Decide on the custom domain (D4) and analytics (D10).
+4. Add a light theme only if the dark direction is locked first.

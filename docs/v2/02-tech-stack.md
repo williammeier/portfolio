@@ -15,7 +15,7 @@
 | Node | `>=25` | Already EOL. |
 | CI | None | No lint, typecheck, build or link checks before publishing. |
 
-The current code is still useful as a **content source** and as a reference for what works.
+The current code is still useful as a **content source** and a record of what worked.
 It is not a good base to port component-by-component.
 
 > **Confirmed in v2:** no SCSS, no Bootstrap and no Vuetify. Styling is Tailwind CSS 4 plus
@@ -114,9 +114,9 @@ and update deliberately.
 | Icons | `@nuxt/icon` + local Iconify collections | 2.6.x | On-demand SVG icons; no icon font. |
 | i18n | `@nuxtjs/i18n` | 10.8.x | Localized routes, `hreflang`, language detection. |
 | SEO | `@nuxtjs/seo` | 6.1.x | Sitemap, robots, OG images, schema.org, link checker. |
-| Images | `@nuxt/image` | 2.2.x | Responsive images, modern formats, static provider. |
+| Images | Native `<img>` + pre-optimized WebP | — | ~40 KB per project image, width/height set, lazy loaded. |
 | Fonts | `@nuxt/fonts` | 1.2.x | Self-hosted, subset fonts with no layout shift. |
-| Motion | `motion-v` | 2.13.x | Small, Vue-native motion; respect reduced motion. |
+| Motion | CSS animations + IntersectionObserver | — | Subtle reveals and hover states; add `motion-v` only if orchestrated sequences become necessary. |
 | Content (optional) | `@nuxt/content` | 3.17.x | Markdown/MDC case studies and future blog. |
 | Analytics | Cloudflare Web Analytics / Plausible / Umami | — | Cookieless, lightweight. GA4 via `nuxt-gtag` 5.1.x only if required. |
 | Tests | Vitest + `@nuxt/test-utils` | 5.1.x / 4.4.x | Unit and component tests. |
@@ -222,8 +222,9 @@ Notes:
   `border-subtle`, `text-accent`).
 - **No `v-html` for authored content.** Use `ContentRenderer` for Markdown, or sanitize
   explicitly if raw HTML is unavoidable.
-- **Base URL awareness.** Use `NuxtLink`, `NuxtImg` and `withBase()`; never hardcode
-  `/portfolio/...` in components.
+- **Base URL awareness.** Use `NuxtLink` and `withBase()` (or
+  `useRuntimeConfig().app.baseURL` for image sources); never hardcode `/portfolio/...` in
+  components.
 - **Image policy.** AVIF/WebP, explicit width/height, `sizes`, lazy-load below the fold,
   `fetchpriority="high"` only for the hero image.
 - **Dependency policy.** Prefer official Nuxt modules; check bundle impact before adding a
@@ -244,11 +245,12 @@ The foundation on `v2` is installed and verified with `npm run generate`:
 | Reka UI | 2.12.0 |
 | `@nuxtjs/i18n` | 10.8.0 |
 | `@nuxtjs/seo` | 6.1.0 |
-| `@nuxt/image` / `@nuxt/fonts` / `@nuxt/icon` | 2.2.1 / 1.2.2 / 2.6.4 |
-| `motion-v` | 2.13.0 |
+| `@nuxt/fonts` / `@nuxt/icon` | 1.2.2 / 2.6.4 |
+| Images | Pre-optimized WebP, ~40 KB per project image |
+| Motion | CSS reveals and transitions; `motion-v` deferred |
 | ESLint / Prettier | 10.16.0 / 3.10.2 |
 | Vitest / `@nuxt/test-utils` | 5.1.2 / 4.4.0 |
-| Playwright | 1.65.2 (browsers not installed yet) |
+| Playwright / `@axe-core/playwright` | 1.65.2 / 4.14.1 (Chromium installed locally) |
 
 TypeScript 7.0.2 was tried first, but `vue-tsc` 3.3.14 and the ESLint TypeScript parser fail
 on it, so the project pins 5.9.3. Revisit when those tools support TS 7.
@@ -257,6 +259,8 @@ Configuration notes:
 
 - `@nuxtjs/seo` brings `nuxt-ai-ready` and `nuxt-skew-protection`; both are disabled because
   a portfolio does not need AI negotiation or a service worker.
+- The first pass is dark-only. `@nuxtjs/color-mode` and `motion-v` were removed until a light
+  theme or orchestrated motion is actually needed.
 - OG image generation is disabled until it is implemented and `NUXT_APP_SECRET` is set.
 - `robots.robotsTxt` is disabled while the site is served from `/portfolio/`; enable it with
   a custom domain.
@@ -264,6 +268,13 @@ Configuration notes:
   listed as a duplicate page.
 - `npm audit` reports transitive build-tool advisories (not runtime code); track them with
   Dependabot and revisit when Nuxt/Nitro update their pins.
+- Client entry JS is ~150.5 KB gzip (target 150 KB) after adding the full page and native
+  mobile dialog; run `npm run analyze` before adding more client-side code. Project images
+  are ~40 KB WebP each; font files total ~127 KB across both latin subsets, and the browser
+  only loads the faces it needs.
+- `tests/e2e/accessibility.spec.ts` runs Axe against the dev server and removes the Nuxt
+  DevTools overlay before auditing. The page has no detectable violations in desktop, mobile
+  or PT.
 
 ## 8. Risks and mitigations
 
@@ -273,6 +284,6 @@ Configuration notes:
 | Module incompatibility with Nuxt 5 | Future upgrade work | Stay on stable Nuxt 4.7; avoid experimental flags; track module support. |
 | Scope creep (blog, CMS, forms) | Delays launch | MVP list is explicit; park extras in v2.x. |
 | Translation drift | Broken/incomplete PT site | Single source keys, parity check in CI, review before launch. |
-| Heavy images | Slow LCP, GitHub Pages size | Image budget, `@nuxt/image`, consistent compression. |
+| Heavy images | Slow LCP, GitHub Pages size | Image budget, pre-optimized WebP, consistent compression. |
 | Too much motion | Distracting, accessibility issues | Motion tokens, reduced-motion support, no scroll-jacking. |
 | Another framework rewrite later | Wasted effort | Nuxt 4 has a clear upgrade path and a static output that can move to any host. |

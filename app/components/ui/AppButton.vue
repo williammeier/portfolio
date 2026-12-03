@@ -17,10 +17,10 @@ withDefaults(
   <Primitive
     :as="as"
     :class="[
-      'inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-colors',
+      'inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 active:scale-[0.98]',
       variant === 'primary'
-        ? 'bg-ink text-paper hover:bg-ink/85'
-        : 'border border-line bg-transparent text-ink hover:border-accent-strong hover:text-accent-strong',
+        ? 'bg-ice text-void hover:bg-signal'
+        : 'border border-line bg-transparent text-ice hover:border-signal hover:text-signal',
     ]"
   >
     <slot />

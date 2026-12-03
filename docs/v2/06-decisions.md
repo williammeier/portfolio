@@ -8,16 +8,16 @@ Use this file to record what was chosen and why. Status values: **Proposed**, **
 | ID | Decision | Recommendation | Status |
 | --- | --- | --- | --- |
 | D1 | Framework | Nuxt 4.7 + Vue 3.5 | Accepted |
-| D2 | Rendering | Static generation (`nuxt generate`) | Proposed |
-| D3 | Hosting | GitHub Pages via GitHub Actions | Proposed |
+| D2 | Rendering | Static generation (`nuxt generate`) | Accepted |
+| D3 | Hosting | GitHub Pages via GitHub Actions | Accepted |
 | D4 | Domain | Custom domain (recommended) | Proposed |
 | D5 | MVP scope | Home + projects + case studies + about | Proposed |
-| D6 | Design direction | Editorial / technical, light-first | Proposed |
+| D6 | Design direction | Dark editorial / atmospheric | Accepted |
 | D7 | Styling and components | Tailwind 4 + Reka UI; no SCSS/Bootstrap/Vuetify | Accepted |
-| D8 | Content model | Typed data first; `@nuxt/content` if needed | Proposed |
-| D9 | i18n | `prefix_except_default` (EN `/`, PT `/pt`) | Proposed |
+| D8 | Content model | Static typed content in `app/data/portfolio.ts` | Accepted |
+| D9 | i18n | `prefix_except_default` (EN `/`, PT `/pt`) | Accepted |
 | D10 | Analytics | Cookieless (Cloudflare/Plausible/Umami) | Proposed |
-| D11 | Package manager | pnpm (npm acceptable) | Proposed |
+| D11 | Package manager | pnpm (npm acceptable) | Accepted |
 | D12 | Launch strategy | Tag v1, replace `main`'s tree with `v2`, retire `gh-pages` | Proposed |
 | D13 | Branch model | Orphan `v2` branch with only the planning docs | Accepted |
 
@@ -53,8 +53,9 @@ forever. Astro only makes sense if the site becomes mostly writing.
 
 **Recommendation:** SSG. Every route must work with `nuxt generate`.
 
-**Status:** Proposed
-**Decision / date / notes:**
+**Status:** Accepted · 2026-12-03
+**Decision / date / notes:** Static generation implemented and verified with
+`NUXT_APP_BASE_URL=/portfolio/`.
 
 ---
 
@@ -72,8 +73,9 @@ forever. Astro only makes sense if the site becomes mostly writing.
 pipeline. Add Cloudflare Pages only as a preview host or if custom headers/redirects become
 necessary. See [03-deployment.md](./03-deployment.md).
 
-**Status:** Proposed
-**Decision / date / notes:**
+**Status:** Accepted · 2026-12-03
+**Decision / date / notes:** CI and Pages deployment workflows added. Production cutover is
+still pending the launch step.
 
 ---
 
@@ -110,7 +112,8 @@ cheap.
 the rewrite into a content platform. Blog and extras are v2.x.
 
 **Status:** Proposed
-**Decision / date / notes:**
+**Decision / date / notes:** Home page is implemented. Project detail pages and a dedicated
+about page are still pending.
 
 ---
 
@@ -118,19 +121,15 @@ the rewrite into a content platform. Blog and extras are v2.x.
 
 **Question:** What should the new visual identity be?
 
-**Options**
+**Decision:** Dark editorial / atmospheric — deep navy, ice-white high-contrast serif, thin
+rules, a mint signal, generous space and a subtle grid/orbit atmosphere. The first pass is
+dark-only; a light theme is deferred.
 
-1. **Editorial / technical** — light-first, warm paper, ink, teal accent, strong typography,
-   magazine-like case studies.
-2. **Dark technical** — evolve the current dark identity, monospace labels, grid lines.
-3. **Minimal gallery** — white space, large imagery, minimal chrome.
+**Why:** It gives the portfolio a distinctive, authored feel, lets the project screenshots
+carry the visual weight, and reads clearly in both English and Portuguese.
 
-**Recommendation:** option 1, keeping the teal as the accent for continuity. It differentiates
-from the current site and supports long-form case studies. See
-[04-architecture-and-design.md](./04-architecture-and-design.md).
-
-**Status:** Proposed
-**Decision / date / notes:**
+**Status:** Accepted · 2026-12-03
+**Decision / date / notes:** Implemented in `app/assets/css/main.css` and the site components.
 
 ---
 
@@ -163,11 +162,13 @@ or MDI icon font.
 1. **Typed data** — simple, fast, no extra module; ideal for short project descriptions.
 2. **`@nuxt/content`** — Markdown/MDC, schema, ideal for long case studies and a future blog.
 
-**Recommendation:** start with typed data. Switch to `@nuxt/content` if case studies exceed
-roughly 500 words each or if a blog is planned soon. Do not use both for the same content.
+**Recommendation:** static typed content in `app/data/portfolio.ts`. The user wants the content
+hardcoded rather than split across JSON data files. Switch to `@nuxt/content` only if
+long-form case studies or a blog become necessary.
 
-**Status:** Proposed
-**Decision / date / notes:**
+**Status:** Accepted · 2026-12-03
+**Decision / date / notes:** English and Portuguese content live together in
+`app/data/portfolio.ts`; no JSON data files.
 
 ---
 
@@ -185,8 +186,9 @@ roughly 500 words each or if a blog is planned soon. Do not use both for the sam
 Add `hreflang` and canonical tags. If old PT URLs were shared, add a client-side redirect or
 a notice rather than keeping `no_prefix` forever.
 
-**Status:** Proposed
-**Decision / date / notes:**
+**Status:** Accepted · 2026-12-03
+**Decision / date / notes:** `prefix_except_default` implemented; EN at `/`, PT at `/pt`.
+Content is selected from the static portfolio object.
 
 ---
 
@@ -221,8 +223,9 @@ required, use `nuxt-gtag` + Consent Mode v2 instead of the current inline snippe
 **Recommendation:** pnpm for the new app, or npm if you prefer zero friction. Commit exactly
 one lockfile and use it in CI. Do not mix `package-lock.json` and `pnpm-lock.yaml`.
 
-**Status:** Proposed
-**Decision / date / notes:**
+**Status:** Accepted · 2026-12-03
+**Decision / date / notes:** npm used because pnpm/corepack were not available on the machine.
+One `package-lock.json` is committed.
 
 ---
 

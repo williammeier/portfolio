@@ -1,20 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import en from '../i18n/locales/en.json'
-import pt from '../i18n/locales/pt.json'
+import { portfolio } from '../app/data/portfolio'
 
-function flattenKeys(value: Record<string, unknown>, prefix = ''): string[] {
-  return Object.entries(value)
-    .flatMap(([key, child]) => {
-      const path = prefix ? `${prefix}.${key}` : key
-      return child && typeof child === 'object' && !Array.isArray(child)
-        ? flattenKeys(child as Record<string, unknown>, path)
-        : [path]
-    })
-    .sort()
-}
+describe('portfolio content', () => {
+  it('has the same top-level sections in both locales', () => {
+    expect(Object.keys(portfolio.pt)).toEqual(Object.keys(portfolio.en))
+  })
 
-describe('i18n locales', () => {
-  it('has the same keys in English and Portuguese', () => {
-    expect(flattenKeys(pt)).toEqual(flattenKeys(en))
+  it('has the same amount of structured content in both locales', () => {
+    expect(portfolio.pt.nav).toHaveLength(portfolio.en.nav.length)
+    expect(portfolio.pt.experience.items).toHaveLength(portfolio.en.experience.items.length)
+    expect(portfolio.pt.work.projects).toHaveLength(portfolio.en.work.projects.length)
+    expect(portfolio.pt.stack.groups).toHaveLength(portfolio.en.stack.groups.length)
+    expect(portfolio.pt.contact.links).toHaveLength(portfolio.en.contact.links.length)
   })
 })

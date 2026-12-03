@@ -22,21 +22,19 @@
     "analyze": "nuxt analyze"
   },
   "dependencies": {
-    "motion-v": "^2.13.0",
     "nuxt": "^4.7.1",
     "reka-ui": "^2.12.0",
     "vue": "^3.5.46",
     "vue-router": "^5.5.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@iconify-json/lucide": "^1.2.163",
     "@iconify-json/simple-icons": "^1.2.105",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.4",
-    "@nuxt/image": "^2.2.1",
     "@nuxt/test-utils": "^4.4.0",
-    "@nuxtjs/color-mode": "^4.1.0",
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/seo": "^6.1.0",
     "@playwright/test": "^1.65.2",

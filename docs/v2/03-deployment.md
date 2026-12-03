@@ -209,8 +209,8 @@ If a custom domain is not worth the cost right now:
 
 - Keep `NUXT_APP_BASE_URL: /portfolio/`.
 - Keep the canonical URL as `https://williammeier.github.io/portfolio`.
-- All internal links must go through `NuxtLink`, `NuxtImg` or `withBase()`. Never hardcode
-  `/portfolio/...` in components.
+- All internal links must go through `NuxtLink`, `withBase()` or another base-URL-aware
+  helper. Never hardcode `/portfolio/...` in components.
 - A future domain migration is easier if the site already uses base-aware helpers.
 
 ## 5. Previews while building v2
