@@ -19,13 +19,9 @@ const switchLocale = async (code: string) => {
         class="group flex items-center gap-3"
         aria-label="WM — William Meier"
       >
+        <SiteLogoMark class="size-8 text-ice transition-colors group-hover:text-signal" />
         <span
-          class="grid size-8 place-items-center border border-line/80 font-mono text-[10px] tracking-[0.18em] text-ice transition-colors group-hover:border-signal group-hover:text-signal"
-        >
-          WM
-        </span>
-        <span
-          class="hidden font-mono text-[10px] tracking-[0.28em] text-mist uppercase transition-colors group-hover:text-ice sm:block"
+          class="hidden font-mono text-[11px] tracking-[0.26em] text-mist uppercase transition-colors group-hover:text-ice sm:block"
         >
           William Meier
         </span>
@@ -36,7 +32,7 @@ const switchLocale = async (code: string) => {
           v-for="(item, index) in copy.nav"
           :key="item.href"
           :href="item.href"
-          class="group flex items-center gap-2 py-2 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors"
+          class="group flex items-center gap-2 py-2 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors"
           :class="activeSection === item.href ? 'text-ice' : 'text-mist hover:text-ice'"
           :aria-current="activeSection === item.href ? 'location' : undefined"
         >
@@ -54,7 +50,7 @@ const switchLocale = async (code: string) => {
 
       <div class="flex items-center gap-4">
         <div
-          class="flex items-center gap-1 font-mono text-[10px] tracking-[0.2em] uppercase"
+          class="flex items-center gap-1 font-mono text-[11px] tracking-[0.18em] uppercase"
           :aria-label="copy.labels.language"
         >
           <template v-for="(item, index) in locales" :key="item.code">

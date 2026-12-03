@@ -16,45 +16,48 @@ useSeoMeta({
 
 <template>
   <div>
-    <section class="relative min-h-[100svh] overflow-hidden pt-28 sm:pt-32">
+    <section class="relative flex min-h-[100svh] flex-col overflow-hidden pt-24">
       <div class="hero-orbit" aria-hidden="true" />
 
-      <div class="shell relative z-10 flex min-h-[calc(100svh-7rem)] flex-col justify-between pb-8">
-        <div class="pt-12 sm:pt-20 lg:pt-24">
-          <div
-            class="hero-enter meta-label flex items-center gap-3"
-            :style="{ animationDelay: '0ms' }"
-          >
-            <span class="status-dot" aria-hidden="true" />
-            {{ copy.hero.availability }}
-          </div>
+      <div class="shell relative z-10 flex flex-1 flex-col pb-8">
+        <div class="flex flex-1 items-center py-10 sm:py-14">
+          <div class="w-full">
+            <div
+              class="hero-enter meta-label flex flex-wrap items-center gap-3"
+              :style="{ animationDelay: '0ms' }"
+            >
+              <span class="status-dot" aria-hidden="true" />
+              <span>{{ copy.hero.location }}</span>
+              <span class="text-mist/40" aria-hidden="true">·</span>
+              <span>{{ copy.hero.role }}</span>
+            </div>
 
-          <h1
-            class="hero-enter mt-8 font-display text-hero leading-[0.82] tracking-[-0.045em]"
-            :style="{ animationDelay: '90ms' }"
-          >
-            <span class="block">{{ copy.hero.firstName }}</span>
-            <span class="block text-ice/90 italic">
-              {{ copy.hero.lastName }}<span class="text-signal">.</span>
-            </span>
-          </h1>
+            <h1
+              class="hero-enter mt-8 font-display text-hero leading-[0.82] tracking-[-0.045em]"
+              :style="{ animationDelay: '90ms' }"
+            >
+              <span class="block">{{ copy.hero.firstName }}</span>
+              <span class="block lg:ml-[22%]">
+                <span class="text-signal">{{ copy.hero.lastName }}</span><span class="text-ice"
+                  >.</span
+                >
+              </span>
+            </h1>
 
-          <div
-            class="hero-enter mt-10 grid max-w-4xl gap-6 md:grid-cols-[1fr_auto] md:items-end"
-            :style="{ animationDelay: '210ms' }"
-          >
-            <p class="max-w-xl text-base leading-relaxed text-mist sm:text-lg">
-              {{ copy.hero.statement }}
-            </p>
-            <div class="meta-label md:text-right">
-              <p>{{ copy.hero.role }}</p>
-              <p class="mt-1 text-mist/80">{{ copy.hero.location }}</p>
+            <div
+              class="hero-enter mt-10 grid w-full gap-6 md:grid-cols-[1fr_auto] md:items-end"
+              :style="{ animationDelay: '210ms' }"
+            >
+              <p class="max-w-xl text-base leading-relaxed text-mist sm:text-lg">
+                {{ copy.hero.statement }}
+              </p>
+              <p class="meta-label md:text-right">{{ copy.hero.stack }}</p>
             </div>
           </div>
         </div>
 
         <div
-          class="hero-enter meta-label mt-16 flex items-end justify-between border-t border-line pt-4"
+          class="hero-enter meta-label flex items-end justify-between border-t border-line pt-4"
           :style="{ animationDelay: '330ms' }"
         >
           <a

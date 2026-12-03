@@ -12,10 +12,10 @@
   --color-ice: #f2f5fa;
   --color-mist: #98a6ba;
   --color-line: rgba(226, 236, 255, 0.12);
-  --color-signal: #5eead4;
-  --color-signal-soft: rgba(94, 234, 212, 0.12);
+  --color-signal: #7fb0ff;
+  --color-signal-soft: rgba(127, 176, 255, 0.12);
 
-  --text-hero: clamp(4.5rem, 13vw, 11.5rem);
+  --text-hero: clamp(4.75rem, 15vw, 13.5rem);
   --text-section: clamp(2.75rem, 6vw, 5.5rem);
   --text-display: clamp(2rem, 4vw, 3.5rem);
 
@@ -104,9 +104,9 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 75% 55% at 78% -12%, rgba(56, 189, 248, 0.2), transparent 62%),
-    radial-gradient(ellipse 55% 45% at 8% 18%, rgba(94, 234, 212, 0.07), transparent 62%),
-    radial-gradient(ellipse 60% 50% at 50% 110%, rgba(37, 99, 235, 0.08), transparent 60%);
+    radial-gradient(ellipse 75% 55% at 78% -12%, rgba(127, 176, 255, 0.2), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 8% 18%, rgba(127, 176, 255, 0.07), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 50% 110%, rgba(37, 99, 235, 0.1), transparent 60%);
 }
 
 .atmosphere::before {
@@ -150,7 +150,7 @@
   margin-left: -3px;
   border-radius: 9999px;
   background: var(--color-signal);
-  box-shadow: 0 0 16px rgba(94, 234, 212, 0.8);
+  box-shadow: 0 0 16px rgba(127, 176, 255, 0.8);
 }
 
 .status-dot {
@@ -161,8 +161,8 @@
   border-radius: 9999px;
   background: var(--color-signal);
   box-shadow:
-    0 0 0 4px rgba(94, 234, 212, 0.08),
-    0 0 14px rgba(94, 234, 212, 0.5);
+    0 0 0 4px rgba(127, 176, 255, 0.08),
+    0 0 14px rgba(127, 176, 255, 0.5);
 }
 
 .mobile-menu {

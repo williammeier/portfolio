@@ -8,8 +8,10 @@ of truth is [`app/assets/css/main.css`](../app/assets/css/main.css); content liv
 
 **Dark editorial / atmospheric.**
 
-- Deep navy and near-black surfaces, ice-white type and a single mint signal color.
+- Deep navy and near-black surfaces, ice-white type and a single blue signal color.
 - High-contrast serif display, geometric sans body and monospaced metadata.
+- Hero composition: “Based in Brazil” and the role above the name, the last name in blue and
+  offset to the right on desktop, and the core stack aligned with the description.
 - Thin rules, numbered sections and generous vertical space.
 - A subtle grid, radial glow and slow orbital ring create the atmosphere.
 - Project screenshots sit in neutral browser frames at their natural aspect ratio.
@@ -32,12 +34,11 @@ Defined in `app/assets/css/main.css` under `@theme`:
 | `--color-ice` | `#f2f5fa` | Primary text |
 | `--color-mist` | `#98a6ba` | Secondary text |
 | `--color-line` | `rgba(226, 236, 255, 0.12)` | Rules and borders |
-| `--color-signal` | `#5eead4` | Single accent: status, active nav, emphasis |
-| `--color-signal-soft` | `rgba(94, 234, 212, 0.12)` | Accent washes |
+| `--color-signal` | `#7fb0ff` | Single accent: status, active nav, emphasis |
+| `--color-signal-soft` | `rgba(127, 176, 255, 0.12)` | Accent washes |
 
-Color is scarce: structure comes from ink, mist and rules; mint communicates state and
-identity. The atmospheric glow uses blue/teal gradients but does not introduce a second UI
-accent.
+Color is scarce: structure comes from ink, mist and rules; blue communicates state and
+identity. The atmospheric glow uses blue gradients but does not introduce a second UI accent.
 
 ### Typography
 
@@ -47,7 +48,7 @@ accent.
 | Body | **Manrope** | 400 / 500 / 600 |
 | Labels and metadata | **JetBrains Mono** | 400 / 500 |
 
-- `--text-hero`: `clamp(4.5rem, 13vw, 11.5rem)`
+- `--text-hero`: `clamp(4.75rem, 15vw, 13.5rem)`
 - `--text-section`: `clamp(2.75rem, 6vw, 5.5rem)`
 - `--text-display`: `clamp(2rem, 4vw, 3.5rem)`
 - Body copy: 16–18 px, line-height around 1.5–1.8.
@@ -64,10 +65,20 @@ accent.
 - Depth: borders plus whisper-quiet surface shifts. No heavy shadows or glassmorphism.
 - Body line length is capped around 60–75 characters.
 
+### Brand assets
+
+- `app/components/site/LogoMark.vue` — inline W monogram with the blue signal dot.
+- `public/favicon.svg` — scalable favicon with a dark tile and literal colors.
+- `public/favicon-16x16.png`, `public/favicon-32x32.png` — raster fallbacks.
+- `public/apple-touch-icon.png` — 180 px iOS home-screen icon.
+- The header monogram uses `currentColor` for the W and border; the dot uses
+  `var(--color-signal)`, so it follows the blue accent.
+
 ## 3. Components
 
 | Component | Responsibility |
 | --- | --- |
+| `LogoMark` | Geometric W monogram with a blue signal dot; shared by the header and favicon |
 | `SiteHeader` | Fixed header, monogram, desktop section nav, language switch, mobile trigger |
 | `SiteMobileMenu` | Full-screen native `<dialog>` menu with focus trap, Escape and focus return |
 | `SectionHeading` | Numbered eyebrow, large serif heading and optional description |
@@ -166,7 +177,7 @@ Target: **WCAG 2.2 AA**.
 - `aria-expanded`, `aria-controls` and `aria-haspopup` on the mobile menu trigger.
 - `aria-current="location"` on the active section link.
 - Icon-only/decorative elements are `aria-hidden`; controls have accessible names.
-- Contrast: body text and metadata use `mist` or brighter on the dark background. The mint
+- Contrast: body text and metadata use `mist` or brighter on the dark background. The blue
   accent is used for state and large emphasis.
 - Pointer targets are at least 24×24 CSS px; primary actions are larger.
 - Reduced motion is respected; no autoplay, parallax or scroll-jacking.

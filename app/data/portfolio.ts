@@ -69,11 +69,11 @@ export interface PortfolioContent {
   }
   nav: NavItem[]
   hero: {
-    availability: string
     firstName: string
     lastName: string
     role: string
     location: string
+    stack: string
     statement: string
     scroll: string
     range: string
@@ -137,11 +137,11 @@ export const portfolio: Record<Locale, PortfolioContent> = {
       { label: 'Contact', href: '#contact' },
     ],
     hero: {
-      availability: 'Available for select projects',
       firstName: 'William',
       lastName: 'Meier',
       role: 'Full Stack Developer',
-      location: 'Brazil · UTC−3',
+      location: 'Based in Brazil',
+      stack: 'PHP · Laravel · Vue.js · MySQL',
       statement:
         'I design and build robust web systems — from data model to interface — with a focus on clarity, performance and the details that make software feel effortless.',
       scroll: 'Scroll to explore',
@@ -315,11 +315,11 @@ export const portfolio: Record<Locale, PortfolioContent> = {
       { label: 'Contato', href: '#contact' },
     ],
     hero: {
-      availability: 'Disponível para projetos selecionados',
       firstName: 'William',
       lastName: 'Meier',
       role: 'Desenvolvedor Full Stack',
-      location: 'Brasil · UTC−3',
+      location: 'Baseado no Brasil',
+      stack: 'PHP · Laravel · Vue.js · MySQL',
       statement:
         'Projeto e construo sistemas web robustos — do modelo de dados à interface — com foco em clareza, performance e nos detalhes que fazem o software parecer simples.',
       scroll: 'Role para explorar',

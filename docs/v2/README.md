@@ -94,8 +94,8 @@ Recommended defaults for the remaining choices:
 3. **Domain:** buy/use a custom domain (e.g. `williammeier.dev`) and serve the site at the
    root. Fallback: keep `williammeier.github.io/portfolio`.
 4. **Scope:** home + project case studies + about/contact. No blog in the first release.
-5. **Design:** light-first editorial/technical direction with the existing teal as accent;
-   dark mode supported. Alternatives: dark-first technical, minimal gallery.
+5. **Design:** dark editorial/atmospheric direction with a blue signal accent; dark mode
+   supported. Alternatives: light editorial, minimal gallery.
 6. **Content model:** typed TypeScript data for the MVP; switch to `@nuxt/content` if case
    studies become long-form Markdown.
 7. **Analytics:** cookieless (Cloudflare Web Analytics, Plausible or Umami). Keep GA4 only

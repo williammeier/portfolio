@@ -30,7 +30,7 @@ const onDialogClick = (event: MouseEvent) => {
 <template>
   <button
     type="button"
-    class="group -mr-2 flex items-center gap-2 rounded-full px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-mist uppercase transition-colors hover:bg-ice/5 hover:text-ice lg:hidden"
+    class="group -mr-2 flex items-center gap-2 rounded-full px-3 py-2 font-mono text-[11px] tracking-[0.2em] text-mist uppercase transition-colors hover:bg-ice/5 hover:text-ice lg:hidden"
     aria-haspopup="dialog"
     aria-controls="mobile-menu"
     :aria-expanded="open"
@@ -54,10 +54,10 @@ const onDialogClick = (event: MouseEvent) => {
   >
     <div class="flex min-h-dvh flex-col p-6 sm:p-10">
       <div class="flex items-center justify-between">
-        <p id="mobile-menu-title" class="meta-label">{{ copy.labels.menu }}</p>
+        <p id="mobile-menu-title" class="meta-label text-[11px]">{{ copy.labels.menu }}</p>
         <button
           type="button"
-          class="rounded-full px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-mist uppercase transition-colors hover:text-ice"
+          class="rounded-full px-3 py-2 font-mono text-[11px] tracking-[0.2em] text-mist uppercase transition-colors hover:text-ice"
           @click="close"
         >
           {{ copy.labels.close }}
@@ -75,7 +75,7 @@ const onDialogClick = (event: MouseEvent) => {
           :aria-current="activeSection === item.href ? 'location' : undefined"
           @click="close"
         >
-          <span class="font-mono text-[10px] tracking-[0.2em] text-mist/80">
+          <span class="font-mono text-[11px] tracking-[0.2em] text-mist/80">
             {{ String(index + 1).padStart(2, '0') }}
           </span>
           <span
@@ -91,12 +91,12 @@ const onDialogClick = (event: MouseEvent) => {
 
       <div class="mt-auto flex flex-col gap-6 pt-12">
         <div class="flex items-center gap-3" role="group" :aria-label="copy.labels.language">
-          <span class="meta-label">{{ copy.labels.language }}</span>
+          <span class="meta-label text-[11px]">{{ copy.labels.language }}</span>
           <button
             v-for="item in locales"
             :key="item.code"
             type="button"
-            class="rounded-full px-3 py-2 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors"
+            class="rounded-full px-3 py-2 font-mono text-[11px] tracking-[0.2em] uppercase transition-colors"
             :class="locale === item.code ? 'text-signal' : 'text-mist hover:text-ice'"
             :aria-pressed="locale === item.code"
             @click="switchLocale(item.code)"
@@ -106,7 +106,7 @@ const onDialogClick = (event: MouseEvent) => {
         </div>
         <a
           :href="`mailto:${copy.contact.email}`"
-          class="meta-label py-2 transition-colors hover:text-signal"
+          class="meta-label py-2 text-[11px] transition-colors hover:text-signal"
         >
           {{ copy.contact.email }}
         </a>

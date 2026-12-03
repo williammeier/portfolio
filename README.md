@@ -20,7 +20,7 @@ No SCSS, Bootstrap or Vuetify.
 ## Design & content
 
 The design direction is a dark, editorial portfolio: deep navy surfaces, a high-contrast
-serif display, thin rules, generous space and a single mint signal color. The current pass is
+serif display, thin rules, generous space and a single blue signal color. The current pass is
 dark-only; a light theme can be added once the direction is locked.
 
 Content is **static and typed** in [`app/data/portfolio.ts`](app/data/portfolio.ts) — English

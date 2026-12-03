@@ -122,7 +122,7 @@ about page are still pending.
 **Question:** What should the new visual identity be?
 
 **Decision:** Dark editorial / atmospheric — deep navy, ice-white high-contrast serif, thin
-rules, a mint signal, generous space and a subtle grid/orbit atmosphere. The first pass is
+rules, a blue signal, generous space and a subtle grid/orbit atmosphere. The first pass is
 dark-only; a light theme is deferred.
 
 **Why:** It gives the portfolio a distinctive, authored feel, lets the project screenshots

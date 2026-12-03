@@ -144,7 +144,7 @@ The order matters more than the dates: each phase should leave the branch in a u
 
 - [ ] axe audit on home, projects, case study, about and 404.
 - [ ] Keyboard-only pass and screen-reader spot check.
-- [ ] Contrast audit, especially the teal accent on light backgrounds.
+- [ ] Contrast audit, especially the blue signal accent on dark backgrounds.
 - [ ] Reduced-motion pass.
 - [ ] Image and font optimization; verify budgets.
 - [ ] Bundle analysis (`nuxi analyze`) and remove unused dependencies.
